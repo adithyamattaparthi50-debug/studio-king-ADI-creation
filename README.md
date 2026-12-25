@@ -70,9 +70,8 @@ No installation or external libraries are required.
 6. Choose main branch and /root.
 7. Save and open the generated website link.
 
-Example:
-
-https://YOUR-USERNAME.github.io/editx-studio/
+Example link
+https://YOUR-USERNAME.github.io/studio-king-ADI-creation/
 
 ## WhatsApp Configuration
 
