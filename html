@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EditX Studio | Creative Editing Services</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --card: #161f35;
+            --primary: #6d5dfc;
+            --secondary: #00d4ff;
+            --text: #ffffff;
+            --muted: #a8b4cc;
+            --border: #293650;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px 6%;
+            background: #10182b;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 15px;
+            background: radial-gradient(
+                circle,
+                #263064,
+                #0b1020 70%
+            );
+            border-radius: 20px;
+        }
+
+        .tag {
+            color: var(--secondary);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: clamp(34px, 7vw, 64px);
+            margin: 15px 0;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #5445dc;
+        }
+
+        .btn-secondary {
+            background: #263550;
+        }
+
+        section {
+            padding-top: 35px;
+            margin-bottom: 35px;
+            scroll-margin-top: 85px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .card h3 {
+            margin: 12px 0;
+        }
+
+        .service-icon {
+            font-size: 34px;
+        }
+
+        .price {
+            font-size: 30px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .price small {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .card button {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat {
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 18px 8px;
+            border-radius: 14px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--secondary);
+            font-size: 25px;
+        }
+
+        form {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 16px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            margin-bottom: 8px;
+            color: white;
+            background: #0d1528;
+            border: 1px solid #3b4965;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        .portfolio-cover {
+            min-height: 130px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(
+                135deg,
+                #6d5dfc,
+                #0086aa
+            );
+            border-radius: 12px;
+            font-size: 34px;
+        }
+
+        .portfolio-card a {
+            color: var(--secondary);
+            overflow-wrap: anywhere;
+        }
+
+        .order {
+            margin-top: 14px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #34315d;
+            color: #c8bfff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .order-id {
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        .danger {
+            background: #8e3346;
+        }
+
+        .whatsapp {
+            background: #15854a;
+        }
+
+        .notice {
+            padding: 12px;
+            border-radius: 8px;
+            background: #202d48;
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                position: static;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            main {
+                padding: 14px;
+            }
+
+            .hero {
+                padding: 45px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Edit<span>X</span> Studio</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#booking">Book</a>
+        <a href="#orders">Orders</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME -->
+
+    <section id="home" class="hero">
+
+        <div class="tag">
+            VIDEO • PHOTO • POSTER • DESIGN
+        </div>
+
+        <h1>Turn Ideas Into Visuals.</h1>
+
+        <p>
+            Affordable video editing, poster design,
+            thumbnails and creative services.
+        </p>
+
+        <a class="btn" href="#booking">
+            Book Your Project
+        </a>
+
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section>
+
+        <h2>Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong id="totalOrders">0</strong>
+                Total Orders
+            </div>
+
+            <div class="stat">
+                <strong id="pendingOrders">0</strong>
+                Pending
+            </div>
+
+            <div class="stat">
+                <strong id="completedOrders">0</strong>
+                Completed
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+        <h2>Our Services</h2>
+
+        <p>
+            Select a service to start your project.
+        </p>
+
+        <div id="serviceList" class="grid"></div>
+
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section id="portfolio">
+
+        <h2>Editor Portfolio</h2>
+
+        <p>
+            Showcase your original editing and design work.
+        </p>
+
+        <form id="portfolioForm">
+
+            <label>Project Title</label>
+
+            <input
+                type="text"
+                id="projectTitle"
+                placeholder="Example: Birthday Reel"
+                required
+            >
+
+            <label>Project Category</label>
+
+            <select id="projectCategory">
+                <option>Video Editing</option>
+                <option>Poster Design</option>
+                <option>Thumbnail</option>
+                <option>Photo Editing</option>
+                <option>Reels</option>
+                <option>Other</option>
+            </select>
+
+            <label>Public Project Link</label>
+
+            <input
+                type="url"
+                id="projectLink"
+                placeholder="https://example.com"
+                required
+            >
+
+            <button class="btn" type="submit">
+                Add Portfolio
+            </button>
+
+        </form>
+
+        <div
+            id="portfolioList"
+            class="grid"
+            style="margin-top:15px"
+        ></div>
+
+    </section>
+
+    <!-- BOOKING -->
+
+    <section id="booking">
+
+        <h2>Book an Editor</h2>
+
+        <form id="bookingForm">
+
+            <label>Customer Name</label>
+
+            <input
+                id="customerName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label>Mobile Number</label>
+
+            <input
+                id="customerPhone"
+                type="tel"
+                placeholder="Enter mobile number"
+                pattern="[0-9]{10}"
+                title="Enter a 10-digit mobile number"
+                required
+            >
+
+            <label>Select Service</label>
+
+            <select id="selectedService"></select>
+
+            <label>Project Requirements</label>
+
+            <textarea
+                id="requirements"
+                placeholder="Describe your editing requirements, duration, deadline and reference links"
+                required
+            ></textarea>
+
+            <label>Preferred Delivery Date</label>
+
+            <input
+                id="deliveryDate"
+                type="date"
+                required
+            >
+
+            <button class="btn" type="submit">
+                Submit Order
+            </button>
+
+            <div
+                id="orderMessage"
+                class="notice hidden"
+                role="status"
+            ></div>
+
+        </form>
+
+    </section>
+
+    <!-- ORDERS -->
+
+    <section id="orders">
+
+        <h2>Order Management</h2>
+
+        <p>
+            Track and update locally saved orders.
+        </p>
+
+        <div class="actions">
+
+            <button
+                class="btn btn-secondary"
+                id="exportOrders"
+            >
+                Export Orders
+            </button>
+
+            <button
+                class="btn danger"
+                id="clearOrders"
+            >
+                Clear Orders
+            </button>
+
+        </div>
+
+        <div id="orderList"></div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <div class="card">
+
+            <h3>EditX Studio</h3>
+
+            <p>
+                Available for video editing,
+                poster design and creative projects.
+            </p>
+
+            <button
+                class="btn whatsapp"
+                id="contactWhatsapp"
+            >
+                Open WhatsApp
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 EditX Studio | Creative Editing Services
+</footer>
+
+<script>
+
+"use strict";
+
+/*
+  CONFIGURATION
+
+  Replace the sample number with your own
+  WhatsApp number, including country code.
+
+  Example format: 919876543210
+
+  Do not include +, spaces or brackets.
+*/
+
+const WHATSAPP_NUMBER = "917842648008";
+const Instragam_id="_call_me_king_adithya_01";
+
+/*
+  SERVICE PRICES
+
+  Edit these names and prices whenever needed.
+*/
+
+const services = [
+
+    {
+        name: "Poster Design",
+        price: 30,
+        icon: "🎨",
+        description: "Creative digital posters."
+    },
+
+    {
+        name: "Thumbnail Design",
+        price: 40,
+        icon: "🖼️",
+        description: "Attractive video thumbnails."
+    },
+
+    {
+        name: "Photo Editing",
+        price: 40,
+        icon: "📷",
+        description: "Basic photo enhancements."
+    },
+
+    {
+        name: "Short Video Editing",
+        price: 30,
+        icon: "🎬",
+        description: "Simple short video editing."
+    },
+
+    {
+        name: "Instagram Reel Editing",
+        price: 50,
+        icon: "📱",
+        description: "Creative social media reels."
+    },
+
+    {
+        name: "Video Editing",
+        price: 80,
+        icon: "🎞️",
+        description: "Transitions, music and basic effects."
+    },
+
+    {
+        name: "Advanced Video Editing",
+        price: 100,
+        icon: "✨",
+        description: "Advanced effects and creative edits."
+    }
+
+];
+
+
+/*
+  STORAGE FUNCTIONS
+*/
+
+function readData(key) {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(key)
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+function saveData(key, data) {
+
+    try {
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(data)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        return false;
+
+    }
+
+}
+
+
+let orders = readData("editx_orders_v1");
+
+let portfolio = readData("editx_portfolio_v1");
+
+
+function getElement(id) {
+
+    return document.getElementById(id);
+
+}
+
+
+function createElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+
+}
+
+
+/*
+  DISPLAY SERVICES
+*/
+
+function renderServices() {
+
+    const container = getElement("serviceList");
+
+    const dropdown = getElement("selectedService");
+
+    container.replaceChildren();
+
+    dropdown.replaceChildren();
+
+    services.forEach(function(service, index) {
+
+        const card = createElement("div", "card");
+
+        const icon = createElement(
+            "div",
+            "service-icon",
+            service.icon
+        );
+
+        const title = createElement(
+            "h3",
+            "",
+            service.name
+        );
+
+        const description = createElement(
+            "p",
+            "",
+            service.description
+        );
+
+        const price = createElement("div", "price");
+
+        price.textContent = "₹" + service.price;
+
+        const small = createElement(
+            "small",
+            "",
+            " onwards"
+        );
+
+        price.appendChild(small);
+
+        const button = createElement(
+            "button",
+            "btn",
+            "Book Now"
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", function() {
+
+            dropdown.value = String(index);
+
+            getElement("booking").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+        card.append(
+            icon,
+            title,
+            description,
+            price,
+            button
+        );
+
+        container.appendChild(card);
+
+        const option = document.createElement("option");
+
+        option.value = String(index);
+
+        option.textContent =
+            service.name + " — ₹" + service.price;
+
+        dropdown.appendChild(option);
+
+    });
+
+}
+
+
+/*
+  BOOKING SYSTEM
+*/
+
+getElement("bookingForm").addEventListener(
+    "submit",
+
+    function(event) {
+
+        event.preventDefault();
+
+        const name = getElement("customerName")
+            .value.trim();
+
+        const phone = getElement("customerPhone")
+            .value.trim();
+
+        const requirements = getElement("requirements")
+            .value.trim();
+
+        const deliveryDate = getElement("deliveryDate")
+            .value;
+
+        const index = Number(
+            getElement("selectedService").value
+        );
+
+        const service = services[index];
+
+        const message = getElement("orderMessage");
+
+        message.classList.remove("hidden");
+
+        if (
+            !name ||
+            !requirements ||
+            !/^[0-9]{10}$/.test(phone) ||
+            !service ||
+            !deliveryDate
+        ) {
+
+            message.textContent =
+                "Please enter all valid details.";
+
+            return;
+
+        }
+
+        const order = {
+
+            id:
+                "EX-" +
+                Date.now().toString(36).toUpperCase() +
+                "-" +
+                Math.floor(Math.random() * 10000),
+
+            name: name,
+
+            phone: phone,
+
+            service: service.name,
+
+            price: service.price,
+
+            requirements: requirements,
+
+            deliveryDate: deliveryDate,
+
+            status: "Pending",
+
+            createdAt: new Date().toLocaleString()
+
+        };
+
+        orders.push(order);
+
+        const saved = saveData(
+            "editx_orders_v1",
+            orders
+        );
+
+        message.textContent = saved
+            ? "Order submitted successfully! Order ID: " +
+              order.id
+            : "Order created temporarily, but browser storage is unavailable. Order ID: " +
+              order.id;
+
+        event.target.reset();
+
+        renderOrders();
+
+    }
+
+);
+
+
+/*
+  DISPLAY ORDERS
+*/
+
+function renderOrders() {
+
+    const container = getElement("orderList");
+
+    container.replaceChildren();
+
+    getElement("totalOrders").textContent =
+        orders.length;
+
+    getElement("pendingOrders").textContent =
+        orders.filter(function(order) {
+
+            return order.status === "Pending";
+
+        }).length;
+
+    getElement("completedOrders").textContent =
+        orders.filter(function(order) {
+
+            return order.status === "Completed";
+
+        }).length;
+
+    if (orders.length === 0) {
+
+        container.appendChild(
+            createElement(
+                "p",
+                "notice",
+                "No orders available."
+            )
+        );
+
+        return;
+
+    }
+
+    orders.forEach(function(order, index) {
+
+        const card = createElement(
+            "div",
+            "card order"
+        );
+
+        const top = createElement("div", "order-top");
+
+        const title = createElement(
+            "h3",
+            "",
+            order.service
+        );
+
+        const badge = createElement(
+            "span",
+            "badge",
+            order.status
+        );
+
+        top.append(title, badge);
+
+        const id = createElement(
+            "p",
+            "order-id",
+            "Order ID: " + order.id
+        );
+
+        const customer = createElement(
+            "p",
+            "",
+            "Customer: " + order.name
+        );
+
+        const phone = createElement(
+            "p",
+            "",
+            "Mobile: " + order.phone
+        );
+
+        const price = createElement(
+            "p",
+            "",
+            "Starting price: ₹" + order.price
+        );
+
+        const details = createElement(
+            "p",
+            "",
+            "Requirements: " + order.requirements
+        );
+
+        const date = createElement(
+            "p",
+            "",
+            "Delivery date: " + order.deliveryDate
+        );
+
+        const statusLabel = createElement(
+            "label",
+            "",
+            "Update Order Status"
+        );
+
+        const statusSelect = document.createElement("select");
+
+        const statuses = [
+
+            "Pending",
+            "Accepted",
+            "In Progress",
+            "Completed",
+            "Cancelled"
+
+        ];
+
+        statuses.forEach(function(status) {
+
+            const option = document.createElement("option");
+
+            option.value = status;
+
+            option.textContent = status;
+
+            statusSelect.appendChild(option);
+
+        });
+
+        statusSelect.value = order.status;
+
+        statusSelect.addEventListener(
+            "change",
+
+            function() {
+
+                orders[index].status =
+                    statusSelect.value;
+
+                saveData("editx_orders_v1", orders);
+
+                renderOrders();
+
+            }
+
+        );
+
+        card.append(
+            top,
+            id,
+            customer,
+            phone,
+            price,
+            details,
+            date,
+            statusLabel,
+            statusSelect
+        );
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/*
+  PORTFOLIO SYSTEM
+*/
+
+getElement("portfolioForm").addEventListener(
+    "submit",
+
+    function(event) {
+
+        event.preventDefault();
+
+        const title = getElement("projectTitle")
+            .value.trim();
+
+        const category = getElement("projectCategory")
+            .value;
+
+        const link = getElement("projectLink")
+            .value.trim();
+
+        let url;
+
+        try {
+
+            url = new URL(link);
+
+            if (url.protocol !== "https:") {
+
+                throw new Error("Invalid URL");
+
+            }
+
+        } catch (error) {
+
+            alert("Please enter a valid HTTPS link.");
+
+            return;
+
+        }
+
+        if (!title) {
+
+            alert("Enter a project title.");
+
+            return;
+
+        }
+
+        portfolio.push({
+
+            title: title,
+
+            category: category,
+
+            url: url.href
+
+        });
+
+        const saved = saveData(
+            "editx_portfolio_v1",
+            portfolio
+        );
+
+        alert(
+            saved
+                ? "Portfolio added successfully."
+                : "Portfolio added temporarily. Storage unavailable."
+        );
+
+        event.target.reset();
+
+        renderPortfolio();
+
+    }
+
+);
+
+
+function renderPortfolio() {
+
+    const container = getElement("portfolioList");
+
+    container.replaceChildren();
+
+    if (portfolio.length === 0) {
+
+        container.appendChild(
+            createElement(
+                "p",
+                "notice",
+                "No portfolio projects added yet."
+            )
+        );
+
+        return;
+
+    }
+
+    portfolio.forEach(function(project, index) {
+
+        const card = createElement(
+            "div",
+            "card portfolio-card"
+        );
+
+        const cover = createElement(
+            "div",
+            "portfolio-cover",
+            "▶"
+        );
+
+        const title = createElement(
+            "h3",
+            "",
+            project.title
+        );
+
+        const category = createElement(
+            "p",
+            "",
+            project.category
+        );
+
+        const link = createElement(
+            "a",
+            "",
+            "View Project"
+        );
+
+        link.href = project.url;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        const remove = createElement(
+            "button",
+            "btn danger",
+            "Remove"
+        );
+
+        remove.style.marginTop = "12px";
+
+        remove.addEventListener("click", function() {
+
+            if (confirm("Remove this portfolio project?")) {
+
+                portfolio.splice(index, 1);
+
+                saveData(
+                    "editx_portfolio_v1",
+                    portfolio
+                );
+
+                renderPortfolio();
+
+            }
+
+        });
+
+        card.append(
+            cover,
+            title,
+            category,
+            link,
+            remove
+        );
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/*
+  WHATSAPP CONTACT
+*/
+
+getElement("contactWhatsapp").addEventListener(
+    "click",
+
+    function() {
+
+        const message =
+            "Hello EditX Studio! I am interested in your editing services.";
+
+        const url =
+            "https://wa.me/" +
+            WHATSAPP_NUMBER +
+            "?text=" +
+            encodeURIComponent(message);
+
+        window.open(
+            url,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    }
+
+);
+
+
+/*
+  EXPORT ORDERS AS CSV
+*/
+
+getElement("exportOrders").addEventListener(
+    "click",
+
+    function() {
+
+        if (orders.length === 0) {
+
+            alert("No orders available to export.");
+
+            return;
+
+        }
+
+        const rows = [
+
+            [
+                "Order ID",
+                "Customer",
+                "Phone",
+                "Service",
+                "Price",
+                "Requirements",
+                "Delivery Date",
+                "Status"
+            ]
+
+        ];
+
+        orders.forEach(function(order) {
+
+            rows.push([
+
+                order.id,
+                order.name,
+                order.phone,
+                order.service,
+                order.price,
+                order.requirements,
+                order.deliveryDate,
+                order.status
+
+            ]);
+
+        });
+
+        const csv = rows.map(function(row) {
+
+            return row.map(function(value) {
+
+                let text = String(value ?? "");
+
+                // Protect spreadsheet users from formula injection.
+
+                if (/^[\s]*[=+\-@]/.test(text)) {
+
+                    text = "'" + text;
+
+                }
+
+                return '"' +
+                    text.replace(/"/g, '""') +
+                    '"';
+
+            }).join(",");
+
+        }).join("\n");
+
+        const blob = new Blob(
+
+            [csv],
+
+            {
+                type: "text/csv;charset=utf-8;"
+            }
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download = "editx-orders.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    }
+
+);
+
+
+/*
+  CLEAR ORDERS
+*/
+
+getElement("clearOrders").addEventListener(
+    "click",
+
+    function() {
+
+        if (
+            confirm(
+                "Delete all orders stored in this browser?"
+            )
+        ) {
+
+            orders = [];
+
+            saveData("editx_orders_v1", orders);
+
+            renderOrders();
+
+        }
+
+    }
+
+);
+
+
+/*
+  INITIALIZE APPLICATION
+*/
+
+renderServices();
+
+renderPortfolio();
+
+renderOrders();
+
+</script>
+
+</body>
+</html>
