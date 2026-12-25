@@ -9,7 +9,8 @@
   Replace this sample number before publishing.
 */
 
-const WHATSAPP_NUMBER = "919000000000";
+const WHATSAPP_NUMBER = "91 7842648008";
+const Unstragam_id = "_call_me_king_adithya_01";
 
 const ORDER_KEY = "editx_orders_v2";
 const PORTFOLIO_KEY = "editx_portfolio_v2";
