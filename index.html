@@ -1,43 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 <title>EditX Studio</title>
 
 <style>
+:root {
+    --bg: #0b1020;
+    --card: #17213a;
+    --primary: #7657ff;
+    --cyan: #00d4ff;
+    --text: #ffffff;
+    --muted: #b5c0da;
+    --border: #344363;
+}
 
-    * {
+* {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
-    background: #0b1020;
-    color: white;
 }
 
 header {
-    background: #151d35;
-    padding: 20px;
+    background: #11182b;
+    padding: 18px 5%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: bold;
 }
 
 .logo span {
-    color: #00d4ff;
+    color: var(--cyan);
 }
 
 nav {
@@ -49,147 +61,173 @@ nav {
 nav a {
     color: white;
     text-decoration: none;
+    font-size: 14px;
 }
 
 nav a:hover {
-    color: #00d4ff;
+    color: var(--cyan);
 }
 
 main {
+    width: 92%;
     max-width: 1100px;
     margin: auto;
-    padding: 20px;
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 20px;
-    background: linear-gradient(135deg, #30266d, #102b49);
-    border-radius: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(35px, 7vw, 65px);
-    margin: 15px 0;
-}
-
-.hero h1 span {
-    color: #00d4ff;
-}
-
-.hero p {
-    color: #d0d9ef;
 }
 
 section {
-    margin-bottom: 35px;
-    scroll-margin-top: 20px;
+    padding: 28px 0;
 }
 
-button, .btn {
-    background: #7057ff;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-decoration: none;
+.hero {
+    margin-top: 25px;
+    padding: 65px 25px;
+    text-align: center;
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        #322475,
+        #102b49
+    );
+}
+
+.hero h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    margin: 15px 0;
+}
+
+.hero span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: #d3def5;
+}
+
+.btn, button {
     display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
 }
 
-button:hover, .btn:hover {
-    background: #5640db;
+.btn:hover, button:hover {
+    opacity: 0.85;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
     gap: 15px;
 }
 
 .card {
-    background: #182239;
+    background: var(--card);
+    border: 1px solid var(--border);
     padding: 20px;
-    border: 1px solid #344361;
-    border-radius: 14px;
-    margin-top: 15px;
+    border-radius: 16px;
     overflow-wrap: anywhere;
 }
 
 .icon {
-    font-size: 35px;
+    font-size: 38px;
 }
 
 .price {
-    color: #00d4ff;
-    font-size: 28px;
+    color: var(--cyan);
+    font-size: 30px;
     font-weight: bold;
-}
-
-.card button {
-    margin-top: 10px;
 }
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 12px;
 }
 
 .stat {
-    background: #182239;
+    background: var(--card);
+    padding: 20px 10px;
+    border-radius: 14px;
     text-align: center;
-    padding: 15px;
-    border-radius: 12px;
 }
 
-.stat h2 {
-    color: #00d4ff;
-    margin: 5px;
+.stat strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 30px;
 }
 
 form {
-    background: #182239;
-    padding: 20px;
-    border-radius: 14px;
+    background: var(--card);
+    padding: 22px;
+    border-radius: 16px;
+    max-width: 750px;
 }
 
 label {
     display: block;
-    margin-top: 12px;
+    margin-top: 14px;
+    font-weight: bold;
+    font-size: 14px;
 }
 
 input, select, textarea {
-    display: block;
     width: 100%;
     padding: 12px;
-    margin-top: 6px;
+    margin-top: 7px;
+    border: 1px solid #4a5978;
+    border-radius: 8px;
     background: #0d1528;
     color: white;
-    border: 1px solid #52617a;
-    border-radius: 8px;
     font: inherit;
 }
 
 textarea {
     min-height: 100px;
+    resize: vertical;
 }
 
 .notice {
     background: #203653;
-    padding: 12px;
+    padding: 14px;
     margin-top: 15px;
     border-radius: 8px;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 .whatsapp {
     background: #128c4b;
 }
 
+.instagram {
+    background: linear-gradient(
+        45deg,
+        #833ab4,
+        #fd1d1d,
+        #fcb045
+    );
+}
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
 footer {
     text-align: center;
-    padding: 25px;
-    color: #a8b4cc;
+    color: var(--muted);
+    padding: 30px 10px;
 }
 
 @media (max-width: 600px) {
@@ -201,29 +239,22 @@ footer {
         justify-content: center;
     }
 
-    main {
-        padding: 12px;
-    }
-
     .hero {
-        padding: 40px 12px;
+        padding: 45px 15px;
     }
 
-    .stats {
-        grid-template-columns: repeat(3, 1fr);
+    .stat {
+        font-size: 13px;
     }
 }
-
 </style>
-
 </head>
 
 <body>
 
 <header>
-
     <div class="logo">
-        Edit<span>X</span> Studio
+        EDIT<span>X</span> STUDIO
     </div>
 
     <nav>
@@ -234,155 +265,203 @@ footer {
         <a href="#orders">Orders</a>
         <a href="#contact">Contact</a>
     </nav>
-
 </header>
 
 <main>
 
-<section id="home" class="hero">
+<!-- HOME -->
 
+<section id="home" class="hero">
     <p>VIDEO • PHOTO • POSTER • DESIGN</p>
 
-    <h1>Turn Ideas Into<br><span>Visuals.</span></h1>
+    <h1>
+        Turn Ideas Into
+        <br>
+        <span>Visuals.</span>
+    </h1>
 
     <p>
-        Affordable video editing, posters,
-        thumbnails and creative designs.
+        Creative editing and design services
+        at affordable starting prices.
     </p>
 
-    <a href="#services" class="btn">
+    <a class="btn" href="#services">
         Explore Services
     </a>
-
 </section>
 
-<section>
+<!-- DASHBOARD -->
 
+<section>
     <h2>Studio Dashboard</h2>
 
     <div class="stats">
-
         <div class="stat">
-            <h2 id="total">0</h2>
+            <strong id="totalOrders">0</strong>
             Total Orders
         </div>
 
         <div class="stat">
-            <h2 id="pending">0</h2>
+            <strong id="pendingOrders">0</strong>
             Pending
         </div>
 
         <div class="stat">
-            <h2 id="completed">0</h2>
+            <strong id="completedOrders">0</strong>
             Completed
         </div>
-
     </div>
-
 </section>
+
+<!-- SERVICES -->
 
 <section id="services">
-
     <h2>Our Services</h2>
 
-    <div id="serviceList" class="grid"></div>
-
+    <div class="grid" id="serviceList">
+    </div>
 </section>
 
-<section id="portfolio">
+<!-- PORTFOLIO -->
 
+<section id="portfolio">
     <h2>Editor Portfolio</h2>
 
     <form id="portfolioForm">
 
-        <label>Project Title</label>
+        <label for="projectName">
+            Project Title
+        </label>
 
-        <input id="projectTitle"
-        placeholder="Birthday reel, poster..."
-        required>
+        <input id="projectName"
+               placeholder="My editing project"
+               required>
 
-        <label>Public Project Link</label>
+        <label for="projectType">
+            Project Type
+        </label>
+
+        <select id="projectType">
+            <option>Video Editing</option>
+            <option>Poster Design</option>
+            <option>Photo Editing</option>
+            <option>Reels</option>
+            <option>Thumbnail Design</option>
+        </select>
+
+        <label for="projectLink">
+            Project Link
+        </label>
 
         <input type="url"
-        id="projectLink"
-        placeholder="https://..."
-        required>
+               id="projectLink"
+               placeholder="https://..."
+               required>
+
+        <br><br>
 
         <button type="submit">
-            Add Portfolio
+            Add Project
         </button>
 
     </form>
 
-    <div id="portfolioList" class="grid"></div>
+    <br>
 
+    <div class="grid" id="portfolioList">
+    </div>
 </section>
 
-<section id="booking">
+<!-- BOOKING -->
 
+<section id="booking">
     <h2>Book an Editor</h2>
 
     <form id="bookingForm">
 
-        <label>Your Name</label>
+        <label for="customerName">
+            Full Name
+        </label>
 
         <input id="customerName"
-        placeholder="Enter your name"
-        required>
+               placeholder="Enter your name"
+               required>
 
-        <label>Mobile Number</label>
+        <label for="customerPhone">
+            Mobile Number
+        </label>
 
-        <input type="tel"
-        id="phone"
-        pattern="[0-9]{10}"
-        placeholder="10-digit number"
-        required>
+        <input id="customerPhone"
+               type="tel"
+               pattern="[0-9]{10}"
+               placeholder="10-digit mobile number"
+               required>
 
-        <label>Select Service</label>
+        <label for="customerEmail">
+            Email (optional)
+        </label>
+
+        <input id="customerEmail"
+               type="email"
+               placeholder="Your email">
+
+        <label for="service">
+            Select Service
+        </label>
 
         <select id="service"></select>
 
-        <label>Editing Requirements</label>
+        <label for="requirements">
+            Editing Requirements
+        </label>
 
         <textarea id="requirements"
-        placeholder="Describe your project"
-        required></textarea>
+                  placeholder="Describe your editing project"
+                  required></textarea>
 
-        <label>Delivery Date</label>
+        <label for="delivery">
+            Preferred Delivery Date
+        </label>
 
         <input type="date"
-        id="deliveryDate"
-        required>
+               id="delivery"
+               required>
 
         <p>
-            Starting Price:
-            <strong id="price">₹30</strong>
+            Estimated Starting Price:
+            <strong id="selectedPrice">₹30</strong>
         </p>
 
         <button type="submit">
             Submit Order
         </button>
 
-        <div id="message" class="notice" hidden></div>
+        <div id="bookingMessage"
+             class="notice"
+             role="status"
+             hidden>
+        </div>
 
     </form>
-
 </section>
 
-<section id="orders">
+<!-- ORDERS -->
 
+<section id="orders">
     <h2>Order Management</h2>
 
     <button id="clearOrders">
-        Clear Orders
+        Clear Local Orders
     </button>
 
-    <div id="orderList"></div>
+    <br><br>
 
+    <div id="orderList"></div>
 </section>
 
-<section id="contact">
+<!-- CONTACT -->
 
+<section id="contact">
     <h2>Contact Us</h2>
 
     <div class="card">
@@ -390,107 +469,140 @@ footer {
         <h3>EditX Studio</h3>
 
         <p>
-            Contact us for creative editing services.
+            Contact us for editing and design services.
         </p>
 
-        <button id="whatsapp" class="whatsapp">
-            Open WhatsApp
-        </button>
+        <p>
+            📱 Mobile: 7842648008
+        </p>
+
+        <p>
+            📸 Instagram:
+            _call_me_king_adithya_01
+        </p>
+
+        <div class="contact-buttons">
+
+            <a class="btn whatsapp"
+               href="https://wa.me/917842648008"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open WhatsApp
+
+            </a>
+
+            <a class="btn instagram"
+               href="https://www.instagram.com/_call_me_king_adithya_01/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open Instagram
+
+            </a>
+
+            <a class="btn"
+               href="tel:+917842648008">
+
+                Call Now
+
+            </a>
+
+        </div>
 
     </div>
-
 </section>
 
 </main>
 
 <footer>
-    © 2026 EditX Studio
+    <p><strong>EDITX STUDIO</strong></p>
+    <p>Creative Editing & Digital Design</p>
+    <p>© 2026 EditX Studio</p>
 </footer>
 
 <script>
-
 "use strict";
 
-/* CHANGE YOUR WHATSAPP NUMBER HERE */
+/* =========================
+   CONFIGURATION
+========================= */
 
 const WHATSAPP_NUMBER = "917842648008";
-const Insragam_Id = "_call_me_king_adithya_01";
+
+const INSTAGRAM_ID =
+    "_call_me_king_adithya_01";
+
+const ORDER_KEY = "editx_orders_v3";
+
+const PORTFOLIO_KEY = "editx_portfolio_v3";
+
+/* =========================
+   SERVICES AND PRICES
+========================= */
+
 const services = [
 
     {
         name: "Poster Design",
         price: 30,
-        icon: "🎨"
+        icon: "🎨",
+        description: "Creative event and social media posters."
     },
 
     {
         name: "Thumbnail Design",
         price: 40,
-        icon: "🖼️"
+        icon: "🖼️",
+        description: "Attractive thumbnails for videos."
     },
 
     {
         name: "Photo Editing",
         price: 40,
-        icon: "📷"
+        icon: "📷",
+        description: "Photo enhancement and creative edits."
     },
 
     {
         name: "Short Video Editing",
         price: 30,
-        icon: "🎬"
+        icon: "🎬",
+        description: "Simple short-form video editing."
     },
 
     {
-        name: "Reel Editing",
+        name: "Instagram Reel Editing",
         price: 50,
-        icon: "📱"
+        icon: "📱",
+        description: "Creative reels and short videos."
     },
 
     {
         name: "Video Editing",
         price: 80,
-        icon: "🎞️"
+        icon: "🎞️",
+        description: "Music, transitions and video effects."
     },
 
     {
         name: "Advanced Video Editing",
         price: 100,
-        icon: "✨"
+        icon: "✨",
+        description: "Advanced creative video editing."
     }
 
 ];
+
+/* =========================
+   HELPER FUNCTIONS
+========================= */
 
 function get(id) {
     return document.getElementById(id);
 }
 
-function readData(key) {
-
-    try {
-        return JSON.parse(localStorage.getItem(key)) || [];
-    } catch {
-        return [];
-    }
-
-}
-
-function saveData(key, data) {
-
-    try {
-        localStorage.setItem(key, JSON.stringify(data));
-        return true;
-    } catch {
-        return false;
-    }
-
-}
-
-let orders = readData("editxOrders");
-
-let portfolio = readData("editxPortfolio");
-
-function make(tag, className, text) {
+function create(tag, className, text) {
 
     const element = document.createElement(tag);
 
@@ -503,58 +615,176 @@ function make(tag, className, text) {
     }
 
     return element;
+}
+
+function readData(key) {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(key)
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+
+        console.warn(error);
+
+        return [];
+
+    }
 
 }
 
-/* DISPLAY SERVICES */
+function saveData(key, data) {
 
-services.forEach(function(item, index) {
+    try {
 
-    const card = make("div", "card");
+        localStorage.setItem(
+            key,
+            JSON.stringify(data)
+        );
 
-    const icon = make("div", "icon", item.icon);
+        return true;
 
-    const title = make("h3", "", item.name);
+    } catch (error) {
 
-    const price = make("p", "price", "₹" + item.price);
+        console.warn(error);
 
-    const button = make("button", "", "Book Now");
+        return false;
 
-    button.type = "button";
+    }
 
-    button.onclick = function() {
+}
 
-        get("service").value = index;
+function createId() {
 
-        updatePrice();
+    if (
+        window.crypto &&
+        typeof window.crypto.randomUUID === "function"
+    ) {
 
-        get("booking").scrollIntoView({
-            behavior: "smooth"
-        });
+        return "EX-" +
+            window.crypto.randomUUID()
+            .slice(0, 8)
+            .toUpperCase();
 
-    };
+    }
 
-    card.append(icon, title, price, button);
+    return "EX-" +
+        Date.now().toString(36).toUpperCase() +
+        "-" +
+        Math.floor(Math.random() * 10000);
 
-    get("serviceList").appendChild(card);
+}
 
-    const option = document.createElement("option");
+let orders = readData(ORDER_KEY);
 
-    option.value = index;
+let portfolio = readData(PORTFOLIO_KEY);
 
-    option.textContent =
-        item.name + " - ₹" + item.price;
+/* =========================
+   DISPLAY SERVICES
+========================= */
 
-    get("service").appendChild(option);
+function renderServices() {
 
-});
+    const list = get("serviceList");
+
+    const dropdown = get("service");
+
+    list.replaceChildren();
+
+    dropdown.replaceChildren();
+
+    services.forEach(function(item, index) {
+
+        const card = create("div", "card");
+
+        const icon = create(
+            "div",
+            "icon",
+            item.icon
+        );
+
+        const title = create(
+            "h3",
+            "",
+            item.name
+        );
+
+        const description = create(
+            "p",
+            "",
+            item.description
+        );
+
+        const price = create(
+            "p",
+            "price",
+            "₹" + item.price
+        );
+
+        const button = create(
+            "button",
+            "",
+            "Book Now"
+        );
+
+        button.type = "button";
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                dropdown.value = String(index);
+
+                updatePrice();
+
+                get("booking").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+        card.append(
+            icon,
+            title,
+            description,
+            price,
+            button
+        );
+
+        list.appendChild(card);
+
+        const option =
+            document.createElement("option");
+
+        option.value = String(index);
+
+        option.textContent =
+            item.name + " — ₹" + item.price;
+
+        dropdown.appendChild(option);
+
+    });
+
+    updatePrice();
+
+}
+
+/* =========================
+   PRICE UPDATE
+========================= */
 
 function updatePrice() {
 
-    const item = services[Number(get("service").value)];
+    const selected =
+        services[Number(get("service").value)];
 
-    get("price").textContent =
-        item ? "₹" + item.price : "₹0";
+    get("selectedPrice").textContent =
+        selected ? "₹" + selected.price : "₹0";
 
 }
 
@@ -563,9 +793,9 @@ get("service").addEventListener(
     updatePrice
 );
 
-updatePrice();
-
-/* BOOKING SYSTEM */
+/* =========================
+   CUSTOMER BOOKING
+========================= */
 
 get("bookingForm").addEventListener(
     "submit",
@@ -573,34 +803,57 @@ get("bookingForm").addEventListener(
 
         event.preventDefault();
 
-        const item =
+        const selected =
             services[Number(get("service").value)];
 
-        const name = get("customerName").value.trim();
+        const name =
+            get("customerName").value.trim();
 
-        const phone = get("phone").value.trim();
+        const phone =
+            get("customerPhone").value.trim();
+
+        const email =
+            get("customerEmail").value.trim();
 
         const requirements =
             get("requirements").value.trim();
 
         const delivery =
-            get("deliveryDate").value;
+            get("delivery").value;
 
-        if (!item || !name || !requirements) {
+        const message =
+            get("bookingMessage");
+
+        message.hidden = false;
+
+        if (
+            !selected ||
+            !name ||
+            !/^\d{10}$/.test(phone) ||
+            !requirements ||
+            !delivery
+        ) {
+
+            message.textContent =
+                "Please enter valid booking details.";
+
             return;
+
         }
 
         const order = {
 
-            id: "EX-" + Date.now(),
+            id: createId(),
 
             name: name,
 
             phone: phone,
 
-            service: item.name,
+            email: email,
 
-            price: item.price,
+            service: selected.name,
+
+            price: selected.price,
 
             requirements: requirements,
 
@@ -612,12 +865,11 @@ get("bookingForm").addEventListener(
 
         orders.unshift(order);
 
-        const saved = saveData("editxOrders", orders);
+        const saved =
+            saveData(ORDER_KEY, orders);
 
-        get("message").hidden = false;
-
-        get("message").textContent = saved
-            ? "Order submitted successfully! ID: " + order.id
+        message.textContent = saved
+            ? "Order submitted successfully! Your Order ID: " + order.id
             : "Temporary order created. Browser storage unavailable. ID: " + order.id;
 
         event.target.reset();
@@ -629,7 +881,23 @@ get("bookingForm").addEventListener(
     }
 );
 
-/* ORDER MANAGEMENT */
+/* =========================
+   DASHBOARD AND ORDERS
+========================= */
+
+const statuses = [
+
+    "Pending",
+
+    "Accepted",
+
+    "In Progress",
+
+    "Completed",
+
+    "Cancelled"
+
+];
 
 function renderOrders() {
 
@@ -637,22 +905,29 @@ function renderOrders() {
 
     list.replaceChildren();
 
-    get("total").textContent = orders.length;
+    get("totalOrders").textContent =
+        orders.length;
 
-    get("pending").textContent =
+    get("pendingOrders").textContent =
         orders.filter(function(order) {
+
             return order.status === "Pending";
+
         }).length;
 
-    get("completed").textContent =
+    get("completedOrders").textContent =
         orders.filter(function(order) {
+
             return order.status === "Completed";
+
         }).length;
 
     if (orders.length === 0) {
 
         list.appendChild(
-            make("p", "", "No orders yet.")
+
+            create("p", "", "No orders yet.")
+
         );
 
         return;
@@ -661,38 +936,54 @@ function renderOrders() {
 
     orders.forEach(function(order) {
 
-        const card = make("div", "card");
+        const card = create("div", "card");
 
-        card.appendChild(
-            make("h3", "", order.service)
+        const title = create(
+            "h3",
+            "",
+            order.service
         );
 
-        card.appendChild(
-            make("p", "", "Order ID: " + order.id)
+        const id = create(
+            "p",
+            "",
+            "Order ID: " + order.id
         );
 
-        card.appendChild(
-            make("p", "", "Customer: " + order.name)
+        const customer = create(
+            "p",
+            "",
+            "Customer: " + order.name
         );
 
-        card.appendChild(
-            make("p", "", "Price: ₹" + order.price)
+        const price = create(
+            "p",
+            "price",
+            "₹" + order.price
         );
 
-        card.appendChild(
-            make("p", "", order.requirements)
+        const requirements = create(
+            "p",
+            "",
+            "Requirements: " + order.requirements
         );
 
-        const select = document.createElement("select");
+        const delivery = create(
+            "p",
+            "",
+            "Delivery: " + order.delivery
+        );
 
-        [
-            "Pending",
-            "Accepted",
-            "In Progress",
-            "Completed",
-            "Cancelled"
+        const label = create(
+            "label",
+            "",
+            "Order Status"
+        );
 
-        ].forEach(function(status) {
+        const select =
+            document.createElement("select");
+
+        statuses.forEach(function(status) {
 
             const option =
                 document.createElement("option");
@@ -707,17 +998,63 @@ function renderOrders() {
 
         select.value = order.status;
 
-        select.onchange = function() {
+        select.addEventListener(
+            "change",
+            function() {
 
-            order.status = select.value;
+                order.status = select.value;
 
-            saveData("editxOrders", orders);
+                saveData(ORDER_KEY, orders);
 
-            renderOrders();
+                renderOrders();
 
-        };
+            }
+        );
 
-        card.appendChild(select);
+        const remove = create(
+            "button",
+            "",
+            "Delete Order"
+        );
+
+        remove.style.marginTop = "12px";
+
+        remove.addEventListener(
+            "click",
+            function() {
+
+                if (!confirm("Delete this order?")) {
+
+                    return;
+
+                }
+
+                orders = orders.filter(
+                    function(item) {
+
+                        return item.id !== order.id;
+
+                    }
+                );
+
+                saveData(ORDER_KEY, orders);
+
+                renderOrders();
+
+            }
+        );
+
+        card.append(
+            title,
+            id,
+            customer,
+            price,
+            requirements,
+            delivery,
+            label,
+            select,
+            remove
+        );
 
         list.appendChild(card);
 
@@ -725,61 +1062,104 @@ function renderOrders() {
 
 }
 
-get("clearOrders").onclick = function() {
+/* =========================
+   CLEAR ORDERS
+========================= */
 
-    if (confirm("Delete all local orders?")) {
+get("clearOrders").addEventListener(
+    "click",
+    function() {
 
-        orders = [];
+        if (orders.length === 0) {
 
-        saveData("editxOrders", orders);
+            alert("No orders available.");
 
-        renderOrders();
+            return;
 
-    }
-
-};
-
-/* PORTFOLIO */
-
-get("portfolioForm").onsubmit = function(event) {
-
-    event.preventDefault();
-
-    const title = get("projectTitle").value.trim();
-
-    let url;
-
-    try {
-
-        url = new URL(get("projectLink").value);
-
-        if (url.protocol !== "https:") {
-            throw new Error("Invalid URL");
         }
 
-    } catch {
+        if (
+            confirm("Delete all local orders?")
+        ) {
 
-        alert("Enter a valid HTTPS link.");
+            orders = [];
 
-        return;
+            saveData(ORDER_KEY, orders);
+
+            renderOrders();
+
+        }
 
     }
+);
 
-    portfolio.push({
+/* =========================
+   PORTFOLIO MANAGEMENT
+========================= */
 
-        title: title,
+get("portfolioForm").addEventListener(
+    "submit",
+    function(event) {
 
-        url: url.href
+        event.preventDefault();
 
-    });
+        const name =
+            get("projectName").value.trim();
 
-    saveData("editxPortfolio", portfolio);
+        const type =
+            get("projectType").value;
 
-    event.target.reset();
+        let url;
 
-    renderPortfolio();
+        try {
 
-};
+            url = new URL(
+                get("projectLink").value
+            );
+
+            if (url.protocol !== "https:") {
+
+                throw new Error(
+                    "HTTPS required"
+                );
+
+            }
+
+        } catch (error) {
+
+            alert("Enter a valid HTTPS link.");
+
+            return;
+
+        }
+
+        portfolio.unshift({
+
+            id: createId(),
+
+            name: name,
+
+            type: type,
+
+            url: url.href
+
+        });
+
+        const saved =
+            saveData(PORTFOLIO_KEY, portfolio);
+
+        event.target.reset();
+
+        renderPortfolio();
+
+        alert(
+            saved
+                ? "Portfolio project added!"
+                : "Project added temporarily. Storage unavailable."
+        );
+
+    }
+);
 
 function renderPortfolio() {
 
@@ -790,7 +1170,13 @@ function renderPortfolio() {
     if (portfolio.length === 0) {
 
         list.appendChild(
-            make("p", "", "No projects added yet.")
+
+            create(
+                "p",
+                "",
+                "No portfolio projects added yet."
+            )
+
         );
 
         return;
@@ -799,13 +1185,31 @@ function renderPortfolio() {
 
     portfolio.forEach(function(project) {
 
-        const card = make("div", "card");
+        const card = create("div", "card");
 
-        card.appendChild(
-            make("h3", "", project.title)
+        const icon = create(
+            "div",
+            "icon",
+            "🎬"
         );
 
-        const link = make("a", "btn", "View Project");
+        const title = create(
+            "h3",
+            "",
+            project.name
+        );
+
+        const type = create(
+            "p",
+            "",
+            project.type
+        );
+
+        const link = create(
+            "a",
+            "btn",
+            "View Project"
+        );
 
         link.href = project.url;
 
@@ -813,59 +1217,73 @@ function renderPortfolio() {
 
         link.rel = "noopener noreferrer";
 
-        card.appendChild(link);
+        const remove = create(
+            "button",
+            "",
+            "Remove"
+        );
+
+        remove.style.marginLeft = "8px";
+
+        remove.addEventListener(
+            "click",
+            function() {
+
+                if (
+                    !confirm("Remove this project?")
+                ) {
+
+                    return;
+
+                }
+
+                portfolio = portfolio.filter(
+                    function(item) {
+
+                        return item.id !== project.id;
+
+                    }
+                );
+
+                saveData(
+                    PORTFOLIO_KEY,
+                    portfolio
+                );
+
+                renderPortfolio();
+
+            }
+        );
+
+        card.append(
+            icon,
+            title,
+            type,
+            link,
+            remove
+        );
 
         list.appendChild(card);
 
     });
 
-<section id="contact">
+}
 
-    <h2>Contact Us</h2>
+/* =========================
+   START APPLICATION
+========================= */
 
-    <div class="card">
+renderServices();
 
-        <h3>EditX Studio</h3>
+renderOrders();
 
-        <p>Contact us for video and photo editing.</p>
+renderPortfolio();
 
-        <p>WhatsApp: 7842648008</p>
-
-        <p>Instagram: _call_me_king_adithya_01</p>
-
-        <a class="btn whatsapp"
-           href="https://wa.me/917842648008"
-           target="_blank"
-           rel="noopener noreferrer">
-           Open WhatsApp
-        </a>
-
-        <a class="btn"
-           href="https://www.instagram.com/_call_me_king_adithya_01/"
-           target="_blank"
-           rel="noopener noreferrer"
-           style="background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);margin-top:10px;">
-           Open Instagram
-        </a>
-
-        <a class="btn"
-           href="tel:+917842648008"
-           style="margin-top:10px;">
-           Call Now
-        </a>
-
-    </div>
-
-</section>
-
-
+console.log("EditX Studio loaded");
 
 </script>
 
 </body>
 </html>
-            
-          
 
-
-        
+   
