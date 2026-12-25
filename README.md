@@ -1,36 +1,31 @@
 # EditX Studio
 
-## Video Editing Services App
+## Video Editing Services Application
 
-EditX Studio is a responsive web application for video
-editing, poster design, photo editing, thumbnails and
-creative services.
-
-Customers can submit their editing requirements, while
-editors can showcase their work and manage local orders.
-
----
+EditX Studio is a responsive frontend web application
+for creative editing and digital design services.
 
 ## Features
 
-- Responsive mobile-friendly interface
-- Seven editing and design services
-- Affordable Indian rupee pricing
+- Video editing services
+- Poster design services
+- Thumbnail design
 - Customer booking form
-- Automatic order ID generation
+- Automatic order IDs
+- Estimated service pricing
+- Order dashboard
 - Order status management
-- Editor portfolio management
+- Order filtering
+- Portfolio management
 - WhatsApp contact
 - CSV order export
 - Browser local storage
-- No external libraries required
+- Responsive mobile design
 
----
-
-## Service Price List
+## Service Prices
 
 | Service | Starting Price |
-|---------|---------------|
+|---|---:|
 | Poster Design | ₹30 |
 | Thumbnail Design | ₹40 |
 | Photo Editing | ₹40 |
@@ -39,173 +34,77 @@ editors can showcase their work and manage local orders.
 | Video Editing | ₹80 |
 | Advanced Video Editing | ₹100 |
 
-Prices can be customized in index.html.
-
----
-
-## Technologies Used
+## Technologies
 
 - HTML5
 - CSS3
 - JavaScript
-- Browser Local Storage
+- LocalStorage
 - GitHub Pages
-
----
 
 ## Project Structure
 
 EditX-Studio/
-├── index.html
-└── README.md
+- index.html
+- style.css
+- script.js
+- README.md
 
----
+## Installation
 
-## Run Locally
+No installation or external libraries are required.
 
-1. Download or copy index.html.
-2. Open it using a modern web browser.
-3. Select an editing service.
-4. Enter the customer details.
-5. Submit the order.
-6. View the order in Order Management.
+1. Place all four files in the same folder.
+2. Open index.html using a browser.
+3. Select a service.
+4. Submit a test order.
+5. View the dashboard and order management section.
 
-No installation is required.
+## GitHub Pages Deployment
 
----
+1. Create a repository called editx-studio.
+2. Upload all four project files.
+3. Open Settings.
+4. Select Pages.
+5. Select Deploy from a branch.
+6. Choose main branch and /root.
+7. Save and open the generated website link.
 
-## Deploy Using GitHub Pages
-
-1. Create a GitHub account.
-2. Create a new repository.
-3. Enter the repository name:
-
-   editx-studio
-
-4. Set the repository to Public.
-5. Upload these files:
-
-   - index.html
-   - README.md
-
-6. Open repository Settings.
-7. Select Pages.
-8. Under Build and deployment:
-
-   - Source: Deploy from a branch
-   - Branch: main
-   - Folder: /root
-
-9. Click Save.
-10. Open the generated GitHub Pages website link.
-
-The website URL will generally look like:
+Example:
 
 https://YOUR-USERNAME.github.io/editx-studio/
 
----
-
 ## WhatsApp Configuration
 
-Open index.html and find:
+Find this line inside script.js:
 
-const WHATSAPP_NUMBER = "919000000000";
+const WHATSAPP_NUMBER = "917842648008";
+const Instragam_id = "_call_me_king_adithya_01_";
 
 Replace the sample number with your own
 WhatsApp number including the country code.
 
-Do not include the plus symbol or spaces.
+## Limitations
 
-Example format:
+This is a frontend demonstration.
 
-919876543210
-
-The WhatsApp button opens a conversation.
-It does not automatically send an order.
-
----
-
-## Change Service Prices
-
-Find the services array inside index.html.
-
-Example:
-
-{
-    name: "Video Editing",
-    price: 80,
-    icon: "🎞️",
-    description: "Transitions and effects."
-}
-
-Change the price value as required.
-
----
-
-## Order Management
-
-Available order statuses:
-
-- Pending
-- Accepted
-- In Progress
-- Completed
-- Cancelled
-
-Orders can also be exported as a CSV file.
-
----
-
-## Portfolio
-
-Editors can add:
-
-- Project title
-- Project category
-- Public HTTPS project link
-
-Use public links to original work that you
-have permission to showcase.
-
----
-
-## Current Limitations
-
-This is a frontend prototype.
-
-- Orders are saved in the current browser only.
-- Customers and editors do not share a database.
-- No automatic payment processing.
-- No real-time notifications.
-- No secure login or editor authentication.
-- No direct video file uploads.
-- Order statuses are demonstration controls.
-- Browser data can be cleared by the user.
-
-Do not collect sensitive customer information
-or publish private order exports.
-
----
+- Orders are stored only in the current browser.
+- No shared customer/editor database.
+- No real payment processing.
+- No secure authentication.
+- No direct video uploads.
+- No automatic order delivery.
 
 ## Future Development
 
-- Secure customer accounts
-- Separate editor dashboard
+- Secure customer and editor accounts
+- Admin dashboard
 - Shared online database
-- Editor registration
-- Admin authentication
-- Project file uploads
+- Cloud storage
 - Payment integration
-- Real-time order notifications
 - Commission management
+- Notifications
 
----
+## Project
 
-## License
-
-This project may be modified for personal
-learning and portfolio demonstration.
-
-## Project Name
-
-EditX Studio — Creative Editing Services
+EditX Studio - Creative Editing Services
